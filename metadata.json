@@ -1,0 +1,6 @@
+{
+  "name": "Lunaria",
+  "description": "Lunaria — Crea • Conecta • Rolea ♡. Red social y salas de roleplay literario con archivos adjuntos, interacciones en el muro, plantillas </> y colores personalizables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

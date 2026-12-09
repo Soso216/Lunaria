@@ -1,0 +1,439 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public searchable Lunaria profile details (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 45 },
+        "gender": { "type": "string", "enum": ["female", "male", "neutral"], "maxLength": 16 },
+        "mbti": { "type": "string", "maxLength": 24 },
+        "avatar": { "type": "string", "maxLength": 512 },
+        "cover": { "type": "string", "maxLength": 512 },
+        "quote": { "type": "string", "maxLength": 280 },
+        "meta": { "type": "string", "maxLength": 120 },
+        "interests": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "isOnline": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "handle", "isPublic", "createdAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated private PII for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserTheme": {
+      "title": "UserTheme",
+      "description": "Customized Lunaria color palette preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "presetId": { "type": "string", "maxLength": 40 },
+        "bgPrimary": { "type": "string", "maxLength": 20 },
+        "bgSurface": { "type": "string", "maxLength": 20 },
+        "bgBlush": { "type": "string", "maxLength": 20 },
+        "bgDark": { "type": "string", "maxLength": 20 },
+        "textPrimary": { "type": "string", "maxLength": 20 },
+        "accentPrimary": { "type": "string", "maxLength": 20 },
+        "accentSecondary": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "presetId", "bgPrimary", "bgSurface", "accentPrimary", "updatedAt"]
+    },
+    "UserSnippet": {
+      "title": "UserSnippet",
+      "description": "Compact reusable </> roleplay snippet template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trigger": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "template": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "trigger", "label", "template", "createdAt"]
+    },
+    "UserLink": {
+      "title": "UserLink",
+      "description": "External link shared on a user profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "url": { "type": "string", "minLength": 4, "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "url", "createdAt"]
+    },
+    "UserFavorite": {
+      "title": "UserFavorite",
+      "description": "Private favorite star marked by a user for quick roleplay access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "targetUid", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or accepted friendship between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "requesterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participants", "requesterUid", "recipientUid", "status", "createdAt", "updatedAt"]
+    },
+    "UserFollow": {
+      "title": "UserFollow",
+      "description": "Public follow edge from followerUid to targetUid.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "followerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "followerUid", "targetUid", "isPublic", "createdAt"]
+    },
+    "DirectChat": {
+      "title": "DirectChat",
+      "description": "Private 1-on-1 direct chat room between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participants", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Roleplay or off-role message inside a direct or group chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "offRol": { "type": "boolean" },
+        "text": { "type": "string", "maxLength": 4000 },
+        "attachments": { "type": "array" },
+        "threadId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "authorUid", "authorName", "offRol", "text", "createdAt"]
+    },
+    "GroupRoom": {
+      "title": "GroupRoom",
+      "description": "Public roleplay chat room with owner, appointed admins, decoration, location threads, and pinned message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "desc": { "type": "string", "maxLength": 200 },
+        "avatar": { "type": "string", "maxLength": 512 },
+        "cover": { "type": "string", "maxLength": 512 },
+        "accentColor": { "type": "string", "maxLength": 24 },
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUids": { "type": "array" },
+        "pinnedMessage": { "type": "object" },
+        "threads": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "creatorUid", "isPublic", "createdAt"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Roleplay community / world that can pin group chat rooms and organize scenes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorUsername": { "type": "string", "maxLength": 60 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subtitle": { "type": "string", "maxLength": 80 },
+        "bannerQuote": { "type": "string", "maxLength": 200 },
+        "desc": { "type": "string", "maxLength": 400 },
+        "avatar": { "type": "string", "maxLength": 512 },
+        "members": { "type": "string", "maxLength": 40 },
+        "pinnedRoomIds": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorUid", "name", "isPublic", "createdAt", "updatedAt"]
+    },
+    "WallNote": {
+      "title": "WallNote",
+      "description": "Roleplay note posted on a user's shared wall.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "text": { "type": "string", "maxLength": 4000 },
+        "attachments": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "repostsCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetUid", "authorUid", "authorName", "text", "isPublic", "likesCount", "repostsCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "WallNoteComment": {
+      "title": "WallNoteComment",
+      "description": "Comment on a wall note.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "noteId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "WallNoteLike": {
+      "title": "WallNoteLike",
+      "description": "Like reaction on a wall note keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "noteId", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Public roleplay or social wall post with compact </> content and attachments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "maxLength": 60 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "community": { "type": "string", "maxLength": 80 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "tags": { "type": "array" },
+        "attachments": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "repostsCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "community", "content", "isPublic", "likesCount", "repostsCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Reply comment on a wall post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Reaction on a post keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reaction": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "reaction", "createdAt"]
+    },
+    "CharacterWiki": {
+      "title": "CharacterWiki",
+      "description": "Character wiki sheet created by a user with gallery attachments and social feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUsername": { "type": "string", "maxLength": 60 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortName": { "type": "string", "maxLength": 40 },
+        "quote": { "type": "string", "maxLength": 280 },
+        "iconicQuote": { "type": "string", "maxLength": 280 },
+        "race": { "type": "string", "maxLength": 60 },
+        "age": { "type": "string", "maxLength": 40 },
+        "origin": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 60 },
+        "avatar": { "type": "string", "maxLength": 512 },
+        "bio": { "type": "string", "maxLength": 4000 },
+        "likes": { "type": "array" },
+        "relations": { "type": "array" },
+        "attachments": { "type": "array" },
+        "linkUrl": { "type": "string", "maxLength": 512 },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "isPublic", "createdAt", "updatedAt"]
+    },
+    "CharacterComment": {
+      "title": "CharacterComment",
+      "description": "Comment left on a character wiki sheet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "charId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 512 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "charId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "CharacterLike": {
+      "title": "CharacterLike",
+      "description": "Reaction on a character wiki sheet keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "charId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reaction": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "charId", "reaction", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public searchable profile record for any Lunaria member."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII isolated from public reads."
+    },
+    "/users/{userId}/preferences/theme": {
+      "schema": { "$ref": "#/entities/UserTheme" },
+      "description": "Per-user color customization preferences."
+    },
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/UserSnippet" },
+      "description": "User's saved </> shorthand roleplay snippets."
+    },
+    "/users/{userId}/links/{linkId}": {
+      "schema": { "$ref": "#/entities/UserLink" },
+      "description": "External links displayed on the user's profile."
+    },
+    "/users/{userId}/favorites/{targetUid}": {
+      "schema": { "$ref": "#/entities/UserFavorite" },
+      "description": "Users marked as favorites by this user."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and accepted friendships between two users."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/UserFollow" },
+      "description": "Follower -> target user social edges."
+    },
+    "/directChats/{chatId}": {
+      "schema": { "$ref": "#/entities/DirectChat" },
+      "description": "Private 1-on-1 roleplay chat metadata."
+    },
+    "/directChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a private 1-on-1 chat."
+    },
+    "/groupRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/GroupRoom" },
+      "description": "Public group roleplay rooms."
+    },
+    "/groupRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a public group roleplay room."
+    },
+    "/communities/{communityId}": {
+      "schema": { "$ref": "#/entities/Community" },
+      "description": "Public roleplay communities with pinned group rooms."
+    },
+    "/wallNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/WallNote" },
+      "description": "Shared roleplay notes posted onto user profile walls."
+    },
+    "/wallNotes/{noteId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/WallNoteComment" },
+      "description": "Comments on wall notes."
+    },
+    "/wallNotes/{noteId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/WallNoteLike" },
+      "description": "Likes on wall notes."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Community wall posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments belonging to a post."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "User reactions belonging to a post."
+    },
+    "/characters/{charId}": {
+      "schema": { "$ref": "#/entities/CharacterWiki" },
+      "description": "Shared character wiki sheets."
+    },
+    "/characters/{charId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CharacterComment" },
+      "description": "Comments on a character wiki sheet."
+    },
+    "/characters/{charId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/CharacterLike" },
+      "description": "Reactions on a character wiki sheet."
+    }
+  }
+}
